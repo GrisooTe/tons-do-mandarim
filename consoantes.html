@@ -18,206 +18,32 @@
 <link rel="canonical" href="https://grisoote.github.io/tons-do-mandarim/consoantes.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3121d'/%3E%3Cpath d='M14 46 L50 18' stroke='%23ffd23f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Fonte servida pelo próprio site: nenhum pedido a terceiros. Chinês usa as fontes do aparelho. */
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-:root{color-scheme:light dark;
---red:#b3121d;--red2:#8a0d16;--yel:#ffd23f;--blk:#141010;
---bg:light-dark(#ffffff,#141010);--ink:light-dark(#141010,#f7f2f2);--mute:light-dark(#574d4d,#bdb2b2);
---panel:light-dark(#fff8dc,#1e1916);--line:light-dark(#e6dcd0,#3b3230);
---t1:light-dark(#c8102e,#ff6b7d);--t2:light-dark(#a24a00,#ffad5c);--t3:light-dark(#15803d,#4fd18f);--t4:light-dark(#1d4ed8,#7aa5ff);
---warn:light-dark(#fff1b8,#3b3214);--warnink:light-dark(#4a3800,#f5dc8a)}
-:root[data-theme=light]{color-scheme:light}
-/* navegadores sem light-dark() (antes de 2024): cores claras fixas */
-@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#141010;--mute:#574d4d;--panel:#fff8dc;--line:#e6dcd0;--t1:#c8102e;--t2:#a24a00;--t3:#15803d;--t4:#1d4ed8;--warn:#fff1b8;--warnink:#4a3800}}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-.zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC",sans-serif}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(34px,6vw,52px);font-weight:800}
-h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-h3{font-size:20px}
-p{max-width:68ch}
-button,.cta{font:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
-button:disabled{cursor:not-allowed;opacity:.55}
-:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 6px var(--blk)}
-.btn{background:var(--blk);color:#fff;border-color:var(--blk);font-weight:700}
-:root[data-theme=dark] .btn{background:var(--yel);color:var(--blk);border-color:var(--yel)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--yel);color:var(--blk);border-color:var(--yel)}}
-.cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--yel);color:var(--blk);border:0;font-weight:800;font-size:19px;padding:12px 26px;border-radius:99px}
-/* navegação: topo no computador, barra fixa embaixo no celular */
-nav{position:sticky;top:0;z-index:5;background:var(--blk);color:#fff}
-nav .wrap{display:flex;gap:4px;align-items:center;padding-block:6px}
-nav .brand{font-weight:800;margin-right:auto;text-decoration:none;display:flex;gap:8px;align-items:center}
-nav .brand i{width:22px;height:22px;border-radius:6px;background:var(--red);display:inline-block;position:relative}
-nav a.l{text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav a.l:hover{background:rgba(255,255,255,.12)}
-nav a.l.go{background:var(--yel);color:var(--blk)}
-nav a.l.on{box-shadow:inset 0 -3px 0 var(--yel)}
-nav a.l.go.on{box-shadow:none}
-nav svg{display:none}
-@media(max-width:720px){
- nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom)}
- nav .wrap{padding:4px 6px;gap:2px}
- nav .brand{display:none}
- nav a.l{flex:1;font-size:13px;padding:6px 2px;min-height:56px;justify-content:center;text-align:center}
- nav svg{display:block;width:22px;height:22px}
- body{padding-bottom:72px}
- html{scroll-padding-top:12px}
-}
-header{background:var(--red);color:#fff;padding:36px 0 44px}
-header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
-@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr);gap:20px}header{padding:24px 0 32px}}
-@media(max-width:600px){header{padding:18px 0 22px}header h1{font-size:30px}header p{font-size:16px;margin:.4em 0}.chips{margin:10px 0 14px;gap:6px}.chips li{font-size:13px;padding:1px 10px}.cta{font-size:17px;padding:10px 22px}.hero{gap:6px}.hero button{padding:8px 4px 6px;gap:2px}.hero svg{max-width:64px}.hero .py{font-size:24px}.hero .hz{font-size:18px}.hero small{font-size:12px}.desk{display:none}}
-header p{font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
-.chips li{border:2px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}
-.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.hero button{background:var(--red2);border:2px solid rgba(255,255,255,.35);color:#fff;padding:12px 6px 10px;display:grid;justify-items:center;gap:4px;border-radius:16px}
-.hero button:hover{border-color:var(--yel)}
-.hero svg{width:100%;height:auto;max-width:120px}
-.hero .py{font-size:clamp(26px,4vw,38px);font-weight:800}
-.hero .hz{font-size:24px}
-.hero small{font-size:14px}
-.hero .ear{font-size:13px;color:var(--yel);font-weight:700}
-.note{background:var(--warn);color:var(--warnink);border-left:6px solid var(--yel);border-radius:10px;padding:12px 16px;font-size:16px;margin:20px 0 0}
-.note details{margin-top:6px}
-.note summary{cursor:pointer;font-weight:700;min-height:32px}
-.rev{display:none;font-size:13px;font-weight:700;background:var(--warn);color:var(--warnink);border:1px solid currentColor;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:middle}
-.showrev .rev{display:inline-block}
-section{padding:52px 0;border-bottom:1px solid var(--line)}
-section.alt{background:var(--panel)}
-.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:2px 10px;margin-bottom:10px;font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:18px}
-.big{font-size:44px;line-height:1.1;margin:.3em 0}
-.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
-.tone{border-radius:16px;border:3px solid var(--c);padding:16px;background:var(--bg);display:grid;gap:8px;align-content:start}
-.tone h3{color:var(--c);margin:0}
-.tone .row{display:flex;align-items:center;gap:14px}
-.tone svg{width:96px;flex:none}
-.tone .py{font-size:40px;font-weight:800;color:var(--c)}
-.tone .play{border-color:var(--c);color:var(--c);font-weight:700}
-.steps{display:grid;gap:8px;margin:16px 0;padding:0;list-style:none}
-.steps li{display:flex;gap:12px;align-items:baseline}
-.steps li>b{flex:none;width:2em;height:2em;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
-.next{margin-top:28px}
-/* treino */
-.trainer{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:20px}
-@media(max-width:860px){.trainer{grid-template-columns:minmax(0,1fr)}}
-.stage{background:var(--bg);border:3px solid var(--blk);border-radius:20px;padding:18px;display:grid;gap:14px}
-:root[data-theme=dark] .stage{border-color:var(--yel)}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.levels button{font-size:15px;padding:6px 4px;line-height:1.2}
-.levels button small{display:block;font-size:12px;color:var(--mute)}
-.levels button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
-.levels button[aria-pressed=true] small{color:#fff}
-.prompt{display:grid;justify-items:center;gap:8px;padding:6px 0;text-align:center}
-.prompt .syl{font-size:56px;font-weight:800;letter-spacing:.02em;min-height:1.2em;line-height:1.2}
-.main{font-size:21px;padding:12px 30px;border-radius:99px;min-width:min(260px,100%);background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
-.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.answers button{display:grid;justify-items:center;gap:2px;padding:10px 2px;border-radius:14px;font-weight:700;min-height:92px}
-.answers svg{width:56px;height:40px}
-.answers button>span{white-space:nowrap}
-.answers small{font-weight:400;font-size:13px;color:var(--mute)}
-.answers button.ok{border-color:var(--t3);border-width:4px}
-.answers button.no{border-color:var(--t1);border-width:4px}
-.fb{min-height:92px;border-radius:14px;padding:12px 16px;background:var(--panel)}
-.fb .line{font-size:19px;font-weight:800}
-.fb .help{font-size:15px;margin-top:6px}.fb .help ul{margin:6px 0 0;padding-left:20px}
-.fb .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.side{display:grid;gap:16px;align-content:start}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
-.bar .tr{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar .fl{height:100%;border-radius:99px;background:var(--c)}
-.bar span:last-child{text-align:right;color:var(--mute)}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.kpi div{font-size:14px;color:var(--mute)}
-.kpi b{display:block;font-size:32px;color:var(--ink);line-height:1.1}
-.voice{font-size:14px;color:var(--mute)}
-select{font:inherit;font-size:16px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;width:100%}
-details.card summary{cursor:pointer;font-weight:800;font-size:18px;min-height:32px}
-footer{background:var(--blk);color:#eee;padding:32px 0 40px;font-size:15px}
-footer .fh{font-size:22px;margin-top:0}
-footer a{color:var(--yel)}
-footer details{margin-top:16px}
-footer summary{cursor:pointer;font-weight:800;padding:10px 0}
-footer label{display:flex;gap:10px;align-items:center;min-height:44px}
-footer input{width:22px;height:22px}
-@media(max-width:600px){.answers small{display:none}.answers svg{width:44px}.kpi b{font-size:26px}.prompt .syl{font-size:46px}}
-/* ---------- só desta página ---------- */
-.listen{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.listen button{display:grid;justify-items:center;gap:0;min-width:88px;padding:8px 14px;border-radius:14px;font-weight:800;font-size:22px;line-height:1.2}
-.listen button .zh{font-size:18px;font-weight:400}
-.listen button small{font-size:13px;font-weight:400;color:var(--mute)}
-.listen .pair{display:flex;gap:8px;margin-right:22px}
-.listen .vs{align-self:center;color:var(--mute);font-weight:700}
-.try{border-left:6px solid var(--red);padding:2px 0 2px 14px;margin:18px 0}
-.try b:first-child{display:block;margin-bottom:2px}
-.tbl{overflow-x:auto;margin-top:16px;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
-.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
-.tbl tr:last-child td{border-bottom:0}
-.tbl th{font-size:14px;color:var(--mute);font-weight:700}
-.tbl td:first-child{font-size:24px;font-weight:800;white-space:nowrap}
-.tbl td button{min-height:40px;padding:4px 10px;font-size:15px;white-space:nowrap}
-.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
-.serie{border:3px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
-.serie .ltr{font-size:34px;font-weight:800;letter-spacing:.04em}
-.serie p{margin:.4em 0}
-.cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:16px}
-.cons button{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:14px;background:var(--bg)}
-.cons .ini{grid-row:span 2;font-size:34px;font-weight:800;min-width:1.6em;text-align:center}
-.cons .ex{font-weight:700}
-.cons small{color:var(--mute);font-size:14px;line-height:1.3}
-.cons h3{grid-column:1/-1;font-size:16px;color:var(--mute);margin:14px 0 0}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@media(min-width:520px){.groups{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.groups button{font-size:15px;padding:6px 4px;line-height:1.2}
-.groups button small{display:block;font-size:12px;color:var(--mute)}
-.groups button[aria-pressed=true],.levels button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
-.groups button[aria-pressed=true] small{color:#fff}
-.levels.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
-.opts button{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:14px;font-weight:800;min-height:92px;font-size:28px;line-height:1.1}
-.opts button small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.25}
-.opts button.ok{border-color:var(--t3);border-width:4px}
-.opts button.no{border-color:var(--t1);border-width:4px}
-.prompt .q{font-size:56px;font-weight:800;min-height:1.2em;line-height:1.2;color:var(--mute)}
-@media(max-width:600px){.prompt .q{font-size:46px}.opts button{font-size:24px}}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<nav aria-label="Seções"><div class="wrap">
-<a class="brand" href="./"><i></i>Tons do mandarim</a>
-<a class="l" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 18 L10 9 L14 14 L21 5"/></svg>Tons</a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="./" aria-label="Tons do mandarim, início"><i aria-hidden="true"></i><span>Tons do mandarim</span></a>
+<nav class="mods" aria-label="Módulos"><a href="./"><b>1</b>Tons</a><a href="consoantes.html" aria-current="page"><b>2</b>Consoantes</a></nav>
+<nav class="sec" aria-label="Nesta página">
 <a class="l" href="#leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Leitura</a>
 <a class="l" href="#sopro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3"/></svg>Sopro</a>
 <a class="l" href="#chiados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 16 Q8 6 12 12 T20 8"/></svg>Chiados</a>
 <a class="l go" href="#treino"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z"/></svg>Treinar</a>
-</div></nav>
+</nav>
+</div></header>
 
-<header id="topo"><div class="wrap">
+<main id="conteudo">
+<div class="topo" id="topo"><div class="wrap">
 <div>
 <h1>As consoantes do mandarim</h1>
 <p>Muitas letras do pinyin não se leem como em português. Aqui estão os sons que mais confundem brasileiros, com um treino de ouvido no fim. Toque nos exemplos para ouvir.</p>
 <ul class="chips"><li>Grátis</li><li>Sem cadastro</li><li>Funciona no celular</li><li>Nível iniciante</li></ul>
-<a class="cta" href="#treino">Ir para o treino ▶</a>
+<a class="cta" href="#treino">Ir para o treino <span aria-hidden="true">▶</span></a>
 </div>
 <div class="hero" id="hero"></div>
-</div></header>
+</div></div>
 
-<main>
 <div class="wrap">
 <div class="note" id="ttsNote"><b>Site em teste.</b> Por enquanto, a voz é a do seu aparelho, não de um falante nativo. Nas consoantes ela costuma acertar mais do que nos tons, mas pode soar artificial. <span id="voiceInfo"></span>
 <details id="noVoiceHelp"><summary>Não está saindo som?</summary>
@@ -231,7 +57,7 @@ footer input{width:22px;height:22px}
 </div>
 
 <section id="leitura"><div class="wrap">
-<span class="kicker">Lição 1 de 3</span>
+<span class="kicker">Consoantes · Lição 1 de 3</span>
 <h2>O pinyin não se lê como português</h2>
 <p>O pinyin usa o nosso alfabeto, mas cada letra tem o seu próprio som. Antes de ler a explicação, ouça e tente adivinhar como soam estas letras:</p>
 <div class="listen" data-ks="ci4 xi1 qi1 zi4 he1 re4"></div>
@@ -241,11 +67,11 @@ footer input{width:22px;height:22px}
 <tbody id="traps"></tbody>
 </table></div>
 <p style="margin-top:16px">As comparações com o português são só um ponto de partida: nenhum som do mandarim é exatamente igual a um som nosso. O ouvido é que vai acertar a diferença, com o treino.</p>
-<p class="next"><a class="cta" href="#sopro">Próxima lição: com ou sem sopro ▼</a></p>
+<p class="next"><a class="cta" href="#sopro">Próxima lição: com ou sem sopro <span aria-hidden="true">▼</span></a></p>
 </div></section>
 
 <section id="sopro" class="alt"><div class="wrap">
-<span class="kicker">Lição 2 de 3</span>
+<span class="kicker">Consoantes · Lição 2 de 3</span>
 <h2>Com ou sem sopro</h2>
 <p>Ouça os pares. O que muda entre o primeiro e o segundo de cada par?</p>
 <div class="listen" data-pairs="ba1:pa1 da4:ta4 ge1:ke1"></div>
@@ -262,11 +88,11 @@ footer input{width:22px;height:22px}
 <div class="listen" data-pairs="di1:ti1"></div>
 </div>
 </div>
-<p class="next"><a class="cta" href="#chiados">Próxima lição: os chiados ▼</a></p>
+<p class="next"><a class="cta" href="#chiados">Próxima lição: os chiados <span aria-hidden="true">▼</span></a></p>
 </div></section>
 
 <section id="chiados"><div class="wrap">
-<span class="kicker">Lição 3 de 3</span>
+<span class="kicker">Consoantes · Lição 3 de 3</span>
 <h2>Três jeitos de chiar (e o r)</h2>
 <p>Ouça os trios. Os três começam com um chiado, mas a língua fica num lugar diferente em cada um.</p>
 <div class="listen" data-pairs="xi1:shi1:si1 ji1:zhi1:zi1"></div>
@@ -285,11 +111,11 @@ footer input{width:22px;height:22px}
 <h3 style="margin-top:32px" id="tabela">Todas as consoantes</h3>
 <p>Estas são as 21 consoantes que podem começar uma sílaba em mandarim. Toque para ouvir um exemplo. As letras <b>y</b> e <b>w</b> também aparecem no começo, mas funcionam como o “i” e o “u”.</p>
 <div class="cons" id="cons"></div>
-<p class="next"><a class="cta" href="#treino">Agora é treinar ▶</a></p>
+<p class="next"><a class="cta" href="#treino">Agora é treinar <span aria-hidden="true">▶</span></a></p>
 </div></section>
 
 <section id="treino" class="alt"><div class="wrap">
-<span class="kicker">Treino</span>
+<span class="kicker">Consoantes · Treino</span>
 <h2>Que consoante você ouviu?</h2>
 <p>Escolha um grupo, toque em <b>Começar</b> e diga qual sílaba você ouviu.<span class="desk"> No teclado, use as teclas 1 a 3 e a barra de espaço.</span> Acerte 8 das últimas 10 para tirar as dicas dos botões.</p>
 <div class="trainer">
@@ -309,11 +135,16 @@ footer input{width:22px;height:22px}
 <button id="reset">Zerar meu progresso nas consoantes</button></details>
 </div>
 </div>
-<p class="next"><a class="cta" href="./#treino">Treinar também os tons ▶</a></p>
+<p class="next"><a class="cta" href="./#treino">Treinar também os tons <span aria-hidden="true">▶</span></a></p>
 </div></section>
 </main>
 
 <footer><div class="wrap">
+<nav class="fmap" aria-label="Mapa do site">
+<div><b>1. Tons</b><a href="./#basico">O básico do chinês</a><a href="./#tons">Os quatro tons</a><a href="./#terceiro">Dica do 3º tom</a><a href="./#treino">Treino dos tons</a></div>
+<div><b>2. Consoantes</b><a href="consoantes.html#leitura">Como ler o pinyin</a><a href="consoantes.html#sopro">Com ou sem sopro</a><a href="consoantes.html#chiados">Os chiados e o r</a><a href="consoantes.html#tabela">Todas as consoantes</a><a href="consoantes.html#treino">Treino das consoantes</a></div>
+<div><b>Ajuda</b><a href="#ttsNote">Não está saindo som?</a><a href="https://github.com/grisoote/tons-do-mandarim/issues/new" rel="noopener">Achou um erro? Conte aqui</a></div>
+</nav>
 <h2 class="fh">Sobre o projeto</h2>
 <p><b>Tons do mandarim</b> é um site experimental e gratuito para brasileiros que estão começando no mandarim. A ideia é que qualquer pessoa possa aprender a base da língua, em português, sem pagar e sem cadastro. <a href="./">Voltar para os tons</a>.</p>
 <p><b>Versão de teste:</b> o áudio e alguns textos ainda serão revisados por falante nativo. <a href="https://github.com/grisoote/tons-do-mandarim/issues/new" rel="noopener">Achou um erro? Conte aqui</a> (abre o GitHub).</p>
@@ -451,9 +282,12 @@ function answer(i){if(!cur||answered||i>=cur.item.length)return;answered=true;
   :`<div class="line" style="color:var(--t1)">Era <b>${a}</b>, não <b>${b}</b>.</div><div>${word(item[t])}. Ouça os dois e compare:</div><div class="acts">${[t,i].map(j=>`<button data-p="${j}">▶ ${W[item[j]][1]} <span class="zh" lang="zh-CN">${W[item[j]][0]}</span></button>`).join('')}</div>`;
  const up=st.recent.length>=10&&st.recent.reduce((x,y)=>x+y)>=8&&st.level===st.unlocked&&st.unlocked<2;
  if(up){st.unlocked++;h+=`<div style="margin-top:10px;font-weight:800">Muito bem! Nível 2 liberado: os botões ficam só com o pinyin.</div><div class="acts"><button class="btn" id="goup">Ir para o nível 2</button></div>`}
+ // no celular o botão principal fica acima, fora da tela: a próxima sílaba também sai daqui
+ if(!up)h+=`<div class="acts"><button class="btn" id="fbnext">Próxima <span aria-hidden="true">▶</span></button></div>`;
  fb(h);save();renderStats();renderPrompt();if(up)renderLevels();
  for(const el of $("fb").querySelectorAll("[data-p]"))el.onclick=()=>say(item[+el.dataset.p],curVoice,curN,true);
  $("main").focus({preventScroll:true});
+ if($("fbnext"))$("fbnext").onclick=()=>next();
  if($("goup"))$("goup").onclick=()=>{setLevel(2);save();renderLevels();next()}}
 function renderStats(){const pct=st.total?Math.round(100*st.right/st.total):0,l10=st.recent.length?st.recent.reduce((a,b)=>a+b):0;
  $("kpi").innerHTML=`<div><b>${st.total}</b>respostas</div><div><b>${pct}%</b>acertos</div><div><b>${l10}/${st.recent.length}</b>últimas</div><div><b>${st.streak}</b>seguidas</div>`;
@@ -467,7 +301,7 @@ addEventListener("keydown",e=>{if(e.target.closest("select,summary,input")||e.al
 renderGroups();renderLevels();renderOpts();renderPrompt();renderStats();
 
 // ---------- navegação: marca a seção atual ----------
-const links=[...document.querySelectorAll("nav a.l")];
+const links=[...document.querySelectorAll(".sec a.l")];
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 for(const id of["leitura","sopro","chiados","treino"])so.observe($(id));
 

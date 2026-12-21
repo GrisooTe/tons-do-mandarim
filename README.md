@@ -14,9 +14,21 @@ Não tem login e não coleta dados. O progresso fica só no navegador de quem us
 
 ## Como está organizado
 
-- `index.html`: a página dos tons (HTML, CSS e JavaScript num arquivo só, sem etapa de build).
-- `consoantes.html`: a página das consoantes, no mesmo formato. O CSS do começo é uma cópia do
-  de `index.html`; ao mudar o visual de uma página, copie a mudança para a outra.
+- `index.html`: a página dos tons (HTML e JavaScript, sem etapa de build).
+- `consoantes.html`: a página das consoantes, no mesmo formato.
+- `estilo.css`: o visual das duas páginas (e da 404). Mudou aqui, muda no site inteiro.
+- `404.html`: página que o GitHub Pages mostra quando o endereço não existe, com links para os dois módulos.
+
+### Navegação
+
+- A barra preta do topo mostra os módulos numerados (**1 Tons**, **2 Consoantes**); o módulo aberto fica em vermelho.
+- As seções da página aberta ficam na mesma barra, no computador. No celular (até 900 px de largura), elas viram uma
+  barra fixa embaixo, ao alcance do polegar, e os módulos continuam no topo.
+- Cada lição tem uma etiqueta com o módulo e a posição (“Tons · Lição 2 de 3”) e termina num botão para a próxima.
+- O rodapé tem o mapa do site com todas as lições e treinos das duas páginas.
+- Para um módulo novo (por exemplo, vogais ou HSK 1): crie a página copiando a estrutura de `consoantes.html`,
+  acrescente o link numerado em `.mods` em todas as páginas (inclusive `404.html`), no mapa do rodapé e no `sitemap.xml`.
+
 - `audio/manifest.json`: liga cada sílaba aos arquivos de gravação.
 - `audio/`: pasta para as gravações de falantes nativos.
 - `fonts/`: a fonte Figtree (licença OFL, em `fonts/OFL.txt`), servida pelo próprio site para não depender do Google Fonts. Os caracteres chineses usam as fontes do aparelho.
