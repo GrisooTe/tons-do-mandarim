@@ -3,29 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tons do mandarim</title>
-<meta name="claude:search" content="Site experimental e gratuito, em português do Brasil, para praticar os quatro tons do mandarim. Traz lições curtas com cartões dos tons, setas de contorno e cores, e um treino de reconhecimento auditivo com resposta na hora, que retira as setas e as cores aos poucos. Visual em vermelho, amarelo, branco e preto, com barra de navegação fixa no celular. O áudio é provisório, gerado pela voz do navegador.">
+<title>Tons do mandarim: lições e treino de ouvido grátis em português</title>
 <meta name="description" content="Aprenda e treine os quatro tons do mandarim em português. Lições curtas e treino de ouvido gratuito, sem cadastro.">
 <meta name="theme-color" content="#b3121d">
 <meta property="og:title" content="Tons do mandarim: treino de ouvido em português">
 <meta property="og:description" content="Lições curtas e treino gratuito dos quatro tons do mandarim para brasileiros. Sem cadastro.">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grisoote.github.io/tons-do-mandarim/">
+<meta property="og:image" content="https://grisoote.github.io/tons-do-mandarim/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="As quatro sílabas mā, má, mǎ e mà com setas que mostram o caminho de cada tom">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://grisoote.github.io/tons-do-mandarim/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3121d'/%3E%3Cpath d='M14 46 L50 18' stroke='%23ffd23f' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonte servida pelo próprio site: nenhum pedido a terceiros. Chinês usa as fontes do aparelho. */
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:400;src:url(fonts/figtree-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;
 --red:#b3121d;--red2:#8a0d16;--yel:#ffd23f;--blk:#141010;
 --bg:light-dark(#ffffff,#141010);--ink:light-dark(#141010,#f7f2f2);--mute:light-dark(#574d4d,#bdb2b2);
 --panel:light-dark(#fff8dc,#1e1916);--line:light-dark(#e6dcd0,#3b3230);
 --t1:light-dark(#c8102e,#ff6b7d);--t2:light-dark(#a24a00,#ffad5c);--t3:light-dark(#15803d,#4fd18f);--t4:light-dark(#1d4ed8,#7aa5ff);
 --warn:light-dark(#fff1b8,#3b3214);--warnink:light-dark(#4a3800,#f5dc8a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
+/* navegadores sem light-dark() (antes de 2024): cores claras fixas */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#141010;--mute:#574d4d;--panel:#fff8dc;--line:#e6dcd0;--t1:#c8102e;--t2:#a24a00;--t3:#15803d;--t4:#1d4ed8;--warn:#fff1b8;--warnink:#4a3800}}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC",sans-serif}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 h1,h2,h3{line-height:1.08;margin:0 0 .4em}
@@ -62,7 +77,8 @@ nav svg{display:none}
 }
 header{background:var(--red);color:#fff;padding:36px 0 44px}
 header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
-@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr)}header{padding:24px 0 32px}}
+@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr);gap:20px}header{padding:24px 0 32px}}
+@media(max-width:600px){header{padding:18px 0 22px}header h1{font-size:30px}header p{font-size:16px;margin:.4em 0}.chips{margin:10px 0 14px;gap:6px}.chips li{font-size:13px;padding:1px 10px}.cta{font-size:17px;padding:10px 22px}.hero{gap:6px}.hero button{padding:8px 4px 6px;gap:2px}.hero svg{max-width:64px}.hero .py{font-size:24px}.hero .hz{font-size:18px}.hero small{font-size:12px}.desk{display:none}}
 header p{font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
 .chips li{border:2px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}
@@ -112,11 +128,13 @@ section.alt{background:var(--panel)}
 .answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .answers button{display:grid;justify-items:center;gap:2px;padding:10px 2px;border-radius:14px;font-weight:700;min-height:92px}
 .answers svg{width:56px;height:40px}
+.answers button>span{white-space:nowrap}
 .answers small{font-weight:400;font-size:13px;color:var(--mute)}
 .answers button.ok{border-color:var(--t3);border-width:4px}
 .answers button.no{border-color:var(--t1);border-width:4px}
 .fb{min-height:92px;border-radius:14px;padding:12px 16px;background:var(--panel)}
 .fb .line{font-size:19px;font-weight:800}
+.fb .help{font-size:15px;margin-top:6px}.fb .help ul{margin:6px 0 0;padding-left:20px}
 .fb .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .side{display:grid;gap:16px;align-content:start}
 .bars{display:grid;gap:10px}
@@ -130,23 +148,21 @@ section.alt{background:var(--panel)}
 .voice{font-size:14px;color:var(--mute)}
 select{font:inherit;font-size:16px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;width:100%}
 details.card summary{cursor:pointer;font-weight:800;font-size:18px;min-height:32px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 footer{background:var(--blk);color:#eee;padding:32px 0 40px;font-size:15px}
+footer .fh{font-size:22px;margin-top:0}
+footer a{color:var(--yel)}
 footer details{margin-top:16px}
 footer summary{cursor:pointer;font-weight:800;padding:10px 0}
 footer label{display:flex;gap:10px;align-items:center;min-height:44px}
 footer input{width:22px;height:22px}
-.scroll{overflow-x:auto}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}
- .answers small{display:none}.answers svg{width:44px}.kpi b{font-size:26px}.prompt .syl{font-size:46px}}
+@media(max-width:600px){.answers small{display:none}.answers svg{width:44px}.kpi b{font-size:26px}.prompt .syl{font-size:46px}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
 </head>
 <body>
 <nav aria-label="Seções"><div class="wrap">
 <a class="brand" href="#topo"><i></i>Tons do mandarim</a>
-<a class="l" href="#escrita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Escrita</a>
+<a class="l" href="#basico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Básico</a>
 <a class="l" href="#tons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 18 L10 9 L14 14 L21 5"/></svg>Os 4 tons</a>
 <a class="l" href="#terceiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8 Q12 26 20 6"/></svg>Dica do 3º</a>
 <a class="l go" href="#treino"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z"/></svg>Treinar</a>
@@ -155,13 +171,14 @@ footer input{width:22px;height:22px}
 <header id="topo"><div class="wrap">
 <div>
 <h1>Ouça os quatro tons do mandarim</h1>
-<p>Três lições curtas em português e um treino de ouvido com resposta na hora. Toque numa sílaba para ouvir.</p>
+<p>Feito para brasileiros: três lições curtas em português e um treino de ouvido com resposta na hora. Toque ou clique numa sílaba para ouvir.</p>
 <ul class="chips"><li>Grátis</li><li>Sem cadastro</li><li>Funciona no celular</li><li>Nível iniciante</li></ul>
 <a class="cta" href="#treino">Começar o treino ▶</a>
 </div>
 <div class="hero" id="hero"></div>
 </div></header>
 
+<main>
 <div class="wrap">
 <div class="note" id="ttsNote"><b>Site em teste.</b> Por enquanto, a voz é a do seu aparelho, não de um falante nativo, e pode errar alguns tons. <span id="voiceInfo"></span>
 <details id="noVoiceHelp"><summary>Não está saindo som?</summary>
@@ -174,11 +191,11 @@ footer input{width:22px;height:22px}
 </div>
 </div>
 
-<section id="escrita"><div class="wrap">
+<section id="basico"><div class="wrap">
 <span class="kicker">Lição 1 de 3</span>
-<h2>Como o chinês é escrito</h2>
+<h2>O básico do chinês</h2>
 <div class="grid2">
-<div class="card"><h3>Caracteres (hànzì)</h3><p>O chinês é escrito com caracteres. Cada caractere corresponde a uma sílaba e, em geral, a um significado. Olhando o caractere, não dá para saber como se lê.</p><p class="big zh">你好</p><p>“Olá”</p></div>
+<div class="card"><h3>Caracteres (hànzì)</h3><p>O chinês é escrito com caracteres. Cada caractere corresponde a uma sílaba e, em geral, a um significado. Olhando o caractere, nem sempre dá para saber como se lê.</p><p class="big zh" lang="zh-CN">你好</p><p>“Olá”</p></div>
 <div class="card"><h3>Pinyin</h3><p>O pinyin escreve os sons com letras do nosso alfabeto. Os “acentos” não são como os do português: eles mostram o <b>tom</b> da sílaba.</p><p class="big">nǐ hǎo</p><p>Escreve-se assim, mas fala-se <b>ní hǎo</b>. A <a href="#terceiro">lição 3</a> explica por quê. <span class="rev">revisar</span></p></div>
 <div class="card"><h3>Verbos não se conjugam</h3><p>O verbo não muda de forma para indicar pessoa ou tempo: “eu como”, “ele comeu” e “nós vamos comer” usam o mesmo verbo. O momento da ação aparece em palavras como “ontem” e “amanhã” e em pequenas partículas. <span class="rev">revisar com especialista</span></p></div>
 </div>
@@ -188,9 +205,9 @@ footer input{width:22px;height:22px}
 <section id="tons" class="alt"><div class="wrap">
 <span class="kicker">Lição 2 de 3</span>
 <h2>Os quatro tons</h2>
-<p>Em mandarim, a mesma sílaba com outro tom vira outra palavra: <b class="zh">妈</b> mā é “mãe” e <b class="zh">马</b> mǎ é “cavalo”. A seta mostra o caminho da voz, do grave (embaixo) ao agudo (em cima). As cores ajudam só no começo: no treino, elas somem.</p>
+<p>Em mandarim, a mesma sílaba com outro tom vira outra palavra: <b class="zh" lang="zh-CN">妈</b> mā é “mãe” e <b class="zh" lang="zh-CN">马</b> mǎ é “cavalo”. A seta mostra o caminho da voz, do grave (embaixo) ao agudo (em cima). As cores ajudam só no começo: no treino, elas somem.</p>
 <div class="tones" id="toneCards"></div>
-<p style="margin-top:20px">Existe ainda o <b>tom neutro</b>: uma sílaba leve e curta, sem marca no pinyin, como em <span class="zh">吗</span> ma, que transforma a frase em pergunta. Ele não entra no treino por enquanto.</p>
+<p style="margin-top:20px">Existe ainda o <b>tom neutro</b>: uma sílaba leve e curta, sem marca no pinyin, como em <span class="zh" lang="zh-CN">吗</span> ma, que transforma a frase em pergunta. Ele não entra no treino por enquanto.</p>
 <p class="next"><a class="cta" href="#terceiro">Próxima lição: dica do 3º tom ▼</a></p>
 </div></section>
 
@@ -201,7 +218,7 @@ footer input{width:22px;height:22px}
 <div><p>Quando duas sílabas de 3º tom aparecem juntas, a primeira é falada como 2º tom. O pinyin continua escrito com o 3º tom.</p>
 <ul class="steps"><li><b>1</b><span>Escrito: <b>nǐ hǎo</b></span></li><li><b>2</b><span>Falado: <b>ní hǎo</b></span></li><li><b>3</b><span>Não precisa decorar agora: basta reconhecer quando ouvir.</span></li></ul>
 <p>Na fala do dia a dia, o 3º tom sozinho muitas vezes fica só baixo, sem subir no final. <span class="rev">conferir com áudio nativo</span></p></div>
-<div class="card" style="display:grid;gap:12px;justify-items:start"><p class="big zh" style="margin:0">你好</p><button class="btn" id="playNiHao">▶ Ouvir 你好</button><p style="font-size:15px;color:var(--mute);margin:0">A voz do aparelho nem sempre faz essa mudança. Na versão com gravações de falantes nativos, ela vai soar certa.</p></div>
+<div class="card" style="display:grid;gap:12px;justify-items:start"><p class="big zh" lang="zh-CN" style="margin:0">你好</p><button class="btn" id="playNiHao">▶ Ouvir <span lang="zh-CN">你好</span></button><p style="font-size:15px;color:var(--mute);margin:0">A voz do aparelho nem sempre faz essa mudança. Na versão com gravações de falantes nativos, ela vai soar certa.</p></div>
 </div>
 <p class="next"><a class="cta" href="#treino">Agora é treinar ▶</a></p>
 </div></section>
@@ -209,7 +226,7 @@ footer input{width:22px;height:22px}
 <section id="treino" class="alt"><div class="wrap">
 <span class="kicker">Treino</span>
 <h2>Que tom você ouviu?</h2>
-<p>Toque em <b>Começar</b>, ouça a sílaba e escolha o tom. No computador, use as teclas 1 a 4 e a barra de espaço. Acerte 8 das últimas 10 para liberar o próximo nível, com menos ajuda visual.</p>
+<p>Toque em <b>Começar</b>, ouça a sílaba e escolha o tom.<span class="desk"> No teclado, use as teclas 1 a 4 e a barra de espaço.</span> Acerte 8 das últimas 10 para liberar o próximo nível, com menos ajuda visual.</p>
 <div class="trainer">
 <div class="stage">
 <div class="levels" id="levels" role="group" aria-label="Nível de ajuda"></div>
@@ -227,13 +244,16 @@ footer input{width:22px;height:22px}
 </div>
 </div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
-<p><b>Tons do mandarim</b> é um site experimental e gratuito para brasileiros que estão começando no mandarim. Não pede cadastro e não coleta dados: o progresso fica guardado só no seu navegador.</p>
+<h2 class="fh">Sobre o projeto</h2>
+<p><b>Tons do mandarim</b> é um site experimental e gratuito para brasileiros que estão começando no mandarim. A ideia é que qualquer pessoa possa aprender a base da língua, em português, sem pagar e sem cadastro.</p>
+<p><b>Versão de teste:</b> o áudio e alguns textos ainda serão revisados por falante nativo. <a href="https://github.com/grisoote/tons-do-mandarim/issues/new" rel="noopener">Achou um erro? Conte aqui</a> (abre o GitHub).</p>
+<p><b>Privacidade:</b> o site não pede cadastro, não usa cookies nem ferramentas de análise e não envia dados a terceiros. O progresso do treino fica guardado só no seu navegador, e você pode apagá-lo em “Ajustes de voz e progresso”. A hospedagem (GitHub Pages) pode registrar dados técnicos de acesso, como o endereço IP.</p>
 <details><summary>Para professores e revisores</summary>
-<p>Este site ainda não foi revisado por falante nativo. Os itens abaixo dependem dessa revisão.</p>
+<p>A lista do que ainda depende de revisão fica no <a href="https://github.com/grisoote/tons-do-mandarim#o-que-ainda-precisa-de-revisão-por-falante-nativo" rel="noopener">repositório do projeto</a>.</p>
 <label><input type="checkbox" id="showrev"> Mostrar marcas de revisão na página</label>
-<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Situação</th><th>O que fazer</th></tr></thead><tbody id="revRows"></tbody></table></div>
 </details>
 </div></footer>
 
@@ -286,31 +306,36 @@ if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else loadVoices();
 $("vsel").onchange=e=>{vmode=e.target.value};
 function pickVoice(fixed){if(!voices.length)return null;if(vmode!=="alt")return voices[+vmode]||voices[0];if(fixed!=null)return voices[fixed%voices.length];return voices[vi++%voices.length]}
 // key: chave da gravação; text: hanzi para a voz do aparelho; n: qual gravação/voz
-function say(key,text,voice,n){
+function say(key,text,voice,n,inTrainer){
  try{synth&&synth.cancel();if(audioEl){audioEl.pause();audioEl=null}}catch(e){}
  if(hasRec(key)){const f=REC[key][(n||0)%REC[key].length];audioEl=new Audio("audio/"+f);audioEl.play().catch(()=>{});return true}
- if(!synth||!voices.length){$("noVoiceHelp").open=true;$("ttsNote").scrollIntoView({block:"center"});return false}
+ if(!synth||!voices.length){$("noVoiceHelp").open=true;
+  if(inTrainer)fb(`<div class="line">Não saiu som?</div><div class="help">Este aparelho não tem voz em chinês. ${$("noVoiceHelp").querySelector("ul").outerHTML}</div>`);
+  else $("ttsNote").scrollIntoView({block:"center"});return false}
  try{const u=new SpeechSynthesisUtterance(text);u.lang=voice?.lang||"zh-CN";if(voice)u.voice=voice;u.rate=.75;synth.speak(u)}catch(e){}return true}
 
 // ---------- hero e cartões ----------
-$("hero").innerHTML=T.map((t,i)=>`<button data-i="${i}" aria-label="Ouvir ${t.ex}, ${t.name}">${curve(t,"#fff",6)}<span class="py">${t.ex}</span><span class="hz zh">${t.hz}</span><small>${t.name}<br>${t.short}</small><span class="ear">▶ ouvir</span></button>`).join('');
-$("toneCards").innerHTML=T.map((t,i)=>`<div class="tone" style="--c:${col(t)}"><h3>${t.name}: ${t.short}</h3><div class="row" style="color:${col(t)}">${curve(t,col(t),7)}<span class="py">${t.ex}</span><span class="zh" style="font-size:30px;color:var(--ink)">${t.hz}</span></div><p style="margin:0">${t.desc} ${i>0?'<span class="rev">conferir com áudio nativo</span>':''}</p><p style="margin:0;color:var(--mute);font-size:15px"><span class="zh">${t.hz}</span> ${t.ex} = “${t.g}”</p><button class="play" data-i="${i}">▶ Ouvir ${t.ex}</button></div>`).join('');
+$("hero").innerHTML=T.map((t,i)=>`<button data-i="${i}">${curve(t,"#fff",6)}<span class="py">${t.ex}</span><span class="hz zh" lang="zh-CN">${t.hz}</span><small>${t.name}<br>${t.short}</small><span class="ear">▶ ouvir</span></button>`).join('');
+$("toneCards").innerHTML=T.map((t,i)=>`<div class="tone" style="--c:${col(t)}"><h3>${t.name}: ${t.short}</h3><div class="row" style="color:${col(t)}">${curve(t,col(t),7)}<span class="py">${t.ex}</span><span class="zh" lang="zh-CN" style="font-size:30px;color:var(--ink)">${t.hz}</span></div><p style="margin:0">${t.desc} ${i>0?'<span class="rev">conferir com áudio nativo</span>':''}</p><p style="margin:0;color:var(--mute);font-size:15px"><span class="zh" lang="zh-CN">${t.hz}</span> ${t.ex} = “${t.g}”</p><button class="play" data-i="${i}">▶ Ouvir ${t.ex}</button></div>`).join('');
 for(const b of document.querySelectorAll("#hero button,#toneCards .play"))b.onclick=()=>{const t=T[b.dataset.i];say(t.k,t.hz,pickVoice(0))};
 $("playNiHao").onclick=()=>say("nihao","你好",pickVoice(0));
 
 // ---------- treino ----------
 const KEY="tons-pratica-v1";
-const fresh=()=>({level:1,unlocked:1,recent:[],conf:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],total:0,right:0,streak:0});
+const fresh=()=>({level:1,unlocked:1,recent:[],byLevel:{},conf:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],total:0,right:0,streak:0});
 let st=fresh();
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+if(!st.byLevel||typeof st.byLevel!=="object")st.byLevel={};
+// as últimas 10 respostas ficam guardadas por nível: trocar de nível não apaga a contagem
+const setLevel=n=>{st.byLevel[st.level]=st.recent;st.level=n;st.recent=st.byLevel[n]||[]};
 let cur=null,answered=false,curVoice=null,curN=0,last=-1;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>st);
 const fb=h=>{$("fb").innerHTML=h};
 function renderLevels(){$("levels").innerHTML=LV.map(l=>`<button data-l="${l.n}" aria-pressed="${st.level==l.n}" ${l.n>st.unlocked?'disabled':''}>${l.t}<small>${l.n>st.unlocked?'bloqueado':l.s}</small></button>`).join('');
- for(const b of $("levels").children)b.onclick=()=>{st.level=+b.dataset.l;st.recent=[];save();renderLevels();renderAnswers();renderPrompt()}}
+ for(const b of $("levels").children)b.onclick=()=>{setLevel(+b.dataset.l);save();renderLevels();renderAnswers();renderPrompt()}}
 function renderAnswers(){const L=st.level;
- $("answers").innerHTML=T.map((t,i)=>`<button data-i="${i}" aria-label="${t.name}" ${cur?'':'disabled'}>${L<3?curve(t,L==1?col(t):"currentColor",8):''}<span style="${L==1?`color:${col(t)};`:''}font-size:${L==3?30:17}px">${L==3?t.n+'º':t.name}</span>${L<3?`<small>${t.short}</small>`:''}</button>`).join('');
+ $("answers").innerHTML=T.map((t,i)=>`<button data-i="${i}" ${L==3?`aria-label="${t.n}º tom"`:""} ${cur?'':'disabled'}>${L<3?curve(t,L==1?col(t):"currentColor",8):''}<span style="${L==1?`color:${col(t)};`:''}font-size:${L==3?30:17}px">${L==3?t.n+'º':t.name}</span>${L<3?`<small>${t.short}</small>`:''}</button>`).join('');
  for(const b of $("answers").children)b.onclick=()=>answer(+b.dataset.i)}
 function renderPrompt(){$("syl").textContent=cur?(st.level<3?cur.s[0]:"?"):"";
  $("main").textContent=!cur?"▶ Começar":answered?"Próxima ▶":"▶ Ouvir de novo"}
@@ -318,27 +343,27 @@ function next(){let k;do{k=Math.floor(Math.random()*S.length*4)}while(k===last);
  cur={s:S[Math.floor(k/4)],t:k%4};answered=false;curN=vi;curVoice=pickVoice();renderPrompt();renderAnswers();
  $("voiceNow").textContent=curVoice&&!hasRec(cur.s[0]+(cur.t+1))?`Voz do aparelho: ${curVoice.name}`:"";
  fb('<span style="color:var(--mute)">Qual tom você ouviu? Pode ouvir de novo quantas vezes quiser.</span>');play()}
-function play(){if(cur)say(cur.s[0]+(cur.t+1),cur.s[1][cur.t],curVoice,curN)}
+function play(){if(cur)say(cur.s[0]+(cur.t+1),cur.s[1][cur.t],curVoice,curN,true)}
 function answer(i){if(!cur||answered)return;answered=true;
  const ok=i===cur.t,s=cur.s,t=cur.t;st.total++;st.conf[t][i]++;st.recent.push(ok?1:0);st.recent=st.recent.slice(-10);
  if(ok){st.right++;st.streak++}else st.streak=0;
  [...$("answers").children].forEach((b,j)=>{if(j===t){b.classList.add("ok");b.insertAdjacentHTML("beforeend","<small style='display:block'>✓ certo</small>")}else if(j===i)b.classList.add("no")});
- const word=`<span class="zh">${s[1][t]}</span> ${s[2][t]} “${s[3][t]}”`;
+ const word=`<span class="zh" lang="zh-CN">${s[1][t]}</span> ${s[2][t]} “${s[3][t]}”`;
  let h=ok?`<div class="line" style="color:var(--t3)">Certo! ${T[t].name}: ${word}</div>`
-  :`<div class="line" style="color:var(--t1)">Quase. Era o ${T[t].name}, não o ${T[i].name}.</div><div>${word}. Ouça os dois e compare:</div><div class="acts"><button data-p="${t}">▶ ${s[2][t]} (${T[t].n}º)</button><button data-p="${i}">▶ ${s[2][i]} (${T[i].n}º)</button></div>`;
+  :`<div class="line" style="color:var(--t1)">${Math.abs(i-t)==1?"Quase.":"Não foi dessa vez."} Era o ${T[t].name}, não o ${T[i].name}.</div><div>${word}. Ouça os dois e compare:</div><div class="acts"><button data-p="${t}">▶ ${s[2][t]} (${T[t].n}º)</button><button data-p="${i}">▶ ${s[2][i]} (${T[i].n}º)</button></div>`;
  const up=st.recent.length>=10&&st.recent.reduce((a,b)=>a+b)>=8&&st.level===st.unlocked&&st.unlocked<3;
  if(up){st.unlocked++;h+=`<div style="margin-top:10px;font-weight:800">Muito bem! Nível ${st.unlocked} liberado: ${LV[st.unlocked-1].d}.</div><div class="acts"><button class="btn" id="goup">Ir para o nível ${st.unlocked}</button></div>`}
  fb(h);save();renderStats();renderPrompt();if(up)renderLevels();
- for(const b of $("fb").querySelectorAll("[data-p]"))b.onclick=()=>{const p=+b.dataset.p;say(s[0]+(p+1),s[1][p],curVoice,curN)};
+ for(const b of $("fb").querySelectorAll("[data-p]"))b.onclick=()=>{const p=+b.dataset.p;say(s[0]+(p+1),s[1][p],curVoice,curN,true)};
  $("main").focus({preventScroll:true});
- if($("goup"))$("goup").onclick=()=>{st.level=st.unlocked;st.recent=[];save();renderLevels();next()}}
+ if($("goup"))$("goup").onclick=()=>{setLevel(st.unlocked);save();renderLevels();next()}}
 function renderStats(){const pct=st.total?Math.round(100*st.right/st.total):0,last10=st.recent.length?st.recent.reduce((a,b)=>a+b):0;
  $("kpi").innerHTML=`<div><b>${st.total}</b>respostas</div><div><b>${pct}%</b>acertos</div><div><b>${last10}/${st.recent.length}</b>últimas</div><div><b>${st.streak}</b>seguidas</div>`;
  $("bars").innerHTML=T.map((t,i)=>{const n=st.conf[i].reduce((a,b)=>a+b),r=n?Math.round(100*st.conf[i][i]/n):0;return `<div class="bar" style="--c:${col(t)}"><span>${t.name}</span><div class="tr"><div class="fl" style="width:${r}%"></div></div><span>${n?r+'%':'—'}</span></div>`}).join('');
  let w=null;st.conf.forEach((row,a)=>row.forEach((v,b)=>{if(a!==b&&v&&(!w||v>w.v))w={a,b,v}}));
  $("conf").innerHTML=w?`Você mais confunde: ouvir o <b>${T[w.a].name}</b> e marcar <b>${T[w.b].name}</b> (${w.v}×). Isso é comum no começo, sobretudo entre o 2º e o 3º.`:"Depois de algumas respostas, aqui aparece qual tom você mais confunde."}
 $("main").onclick=()=>{if(!cur||answered)next();else play()};
-$("reset").onclick=()=>{st=fresh();save();cur=null;answered=false;renderLevels();renderAnswers();renderPrompt();renderStats();fb('<span style="color:var(--mute)">Progresso zerado. Toque em “Começar”.</span>')};
+$("reset").onclick=()=>{if(!confirm("Apagar todo o seu progresso no treino? Isso não pode ser desfeito."))return;st=fresh();save();cur=null;answered=false;renderLevels();renderAnswers();renderPrompt();renderStats();fb('<span style="color:var(--mute)">Progresso zerado. Toque em “Começar”.</span>')};
 addEventListener("keydown",e=>{if(e.target.closest("select,summary,input")||e.altKey||e.ctrlKey||e.metaKey)return;const r=$("treino").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
  if(/^[1-4]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}else if(e.key===" "||(e.key==="Enter"&&answered&&!e.target.closest("button"))){e.preventDefault();$("main").click()}});
 renderLevels();renderAnswers();renderPrompt();renderStats();
@@ -346,17 +371,9 @@ renderLevels();renderAnswers();renderPrompt();renderStats();
 // ---------- navegação: marca a seção atual ----------
 const links=[...document.querySelectorAll("nav a.l")];
 const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-for(const id of["escrita","tons","terceiro","treino"])so.observe($(id));
+for(const id of["basico","tons","terceiro","treino"])so.observe($(id));
 
 // ---------- revisão ----------
-const R=[
- ["Áudio de todos os cartões e do treino","Provisório (voz do aparelho)","Gravar com pelo menos dois falantes nativos (um homem e uma mulher) e listar os arquivos em audio/manifest.json"],
- ["Descrições dos tons em português (“hein?”, “dando uma ordem”)","Ideia contrastiva, não conferida","Conferir com o áudio nativo se a comparação ajuda ou confunde"],
- ["Texto sobre verbos e partículas","Reescrito a partir do rascunho","O rascunho dizia “partículas de passado, futuro e presente”, o que simplifica demais o aspecto; revisar"],
- ["Grafia “Ní hão” do rascunho","Corrigida para nǐ hǎo (falado ní hǎo)","Confirmar a correção e a forma de apresentar a mudança de tom"],
- ["Os 40 caracteres do treino e seus sentidos","Escolhidos para ter os quatro tons em cada sílaba","Conferir pinyin, sentidos e caracteres com mais de uma leitura"],
- ["Sílabas do treino × sílabas do teste do TCC","Não cruzadas ainda","Garantir que o site não use as sílabas do teste de percepção"]];
-$("revRows").innerHTML=R.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const sr=$("showrev");try{sr.checked=localStorage.getItem("tons-showrev")==="1"}catch(e){}
 const applyRev=()=>document.body.classList.toggle("showrev",sr.checked);applyRev();
 sr.onchange=()=>{applyRev();try{localStorage.setItem("tons-showrev",sr.checked?"1":"0")}catch(e){}};
