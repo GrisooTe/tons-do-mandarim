@@ -1,6 +1,7 @@
-# Tons do mandarim
+# Mandarim para brasileiros
 
 Site experimental e gratuito para brasileiros praticarem os quatro tons e as consoantes do mandarim.
+O nome mudou de "Tons do mandarim" para "Mandarim para brasileiros" quando entraram as consoantes; o endereço do site e do repositório continua o mesmo.
 
 - **Tons** (`index.html`): três lições curtas em português e um treino de ouvido com resposta na hora.
   O treino tira as setas e as cores aos poucos, em três níveis.
