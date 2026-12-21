@@ -1,14 +1,22 @@
 # Tons do mandarim
 
-Site experimental e gratuito para brasileiros praticarem os quatro tons do mandarim.
-Tem três lições curtas em português e um treino de ouvido com resposta na hora.
-O treino tira as setas e as cores aos poucos, em três níveis.
+Site experimental e gratuito para brasileiros praticarem os quatro tons e as consoantes do mandarim.
+
+- **Tons** (`index.html`): três lições curtas em português e um treino de ouvido com resposta na hora.
+  O treino tira as setas e as cores aos poucos, em três níveis.
+- **Consoantes** (`consoantes.html`): três lições sobre os sons do pinyin que mais confundem brasileiros
+  (letras que não se leem como em português, sons com e sem sopro, os três tipos de chiado e o r),
+  uma tabela com as 21 consoantes iniciais e um treino de ouvido por pares e trios de sílabas
+  (b ou p, x/sh/s, r ou l). O treino começa com dicas nos botões e passa a só o pinyin
+  depois de 8 acertos nas últimas 10.
 
 Não tem login e não coleta dados. O progresso fica só no navegador de quem usa (localStorage).
 
 ## Como está organizado
 
-- `index.html`: o site inteiro (HTML, CSS e JavaScript num arquivo só, sem etapa de build).
+- `index.html`: a página dos tons (HTML, CSS e JavaScript num arquivo só, sem etapa de build).
+- `consoantes.html`: a página das consoantes, no mesmo formato. O CSS do começo é uma cópia do
+  de `index.html`; ao mudar o visual de uma página, copie a mudança para a outra.
 - `audio/manifest.json`: liga cada sílaba aos arquivos de gravação.
 - `audio/`: pasta para as gravações de falantes nativos.
 - `fonts/`: a fonte Figtree (licença OFL, em `fonts/OFL.txt`), servida pelo próprio site para não depender do Google Fonts. Os caracteres chineses usam as fontes do aparelho.
@@ -32,7 +40,13 @@ alterna as vozes:
 }
 ```
 
-Chaves usadas: `ma`, `ba`, `yi`, `wu`, `shi`, `tang`, `fei`, `mi`, `tu`, `qi` (cada uma de 1 a 4) e `nihao`.
+Chaves usadas nos tons: `ma`, `ba`, `yi`, `wu`, `shi`, `tang`, `fei`, `mi`, `tu`, `qi` (cada uma de 1 a 4) e `nihao`.
+
+Chaves usadas nas consoantes: `ba1`, `pa1`, `bao3`, `pao3`, `da4`, `ta4`, `di1`, `ti1`, `ge1`, `ke1`, `gu3`, `ku3`,
+`zi1`, `zi4`, `ci2`, `ci4`, `zhi1`, `chi1`, `chi2`, `ji1`, `qi1`, `qi2`, `jian1`, `qian1`, `xi1`, `xi4`, `shi1`, `shi4`,
+`si1`, `si4`, `ju3`, `zhu3`, `zu3`, `xu4`, `shu4`, `su4`, `xiao3`, `shao3`, `sao3`, `ru4`, `lu4`, `rou4`, `lou4`,
+`ran2`, `lan2`, `rao2`, `lao2`, `he1`, `re4`, `ma1`, `fei1`, `ni3`, `lai2`, `kan4`, `hao3`.
+As duas páginas leem o mesmo manifesto, então uma gravação de `shi1` serve para as duas.
 Uma sílaba sem gravação continua usando a voz do aparelho.
 
 ## Publicar com GitHub Pages
@@ -51,6 +65,12 @@ No plano gratuito do GitHub, o Pages só funciona com repositório público.
 - A apresentação de nǐ hǎo / ní hǎo (o rascunho original trazia "Ní hão").
 - Os 40 caracteres do treino, seus pinyin e sentidos.
 - Garantir que as sílabas do treino não coincidam com as do teste de percepção do TCC.
+- Consoantes: as comparações com sons do português (“ts de pizza”, “rr de carro no Rio”, “j de já dobrado”).
+  Elas variam de região para região no Brasil e precisam ser conferidas.
+- Consoantes: a explicação do “i” depois de z, c, s, zh, ch, sh e r, e a do r.
+- Consoantes: as 55 sílabas da página, seus caracteres e sentidos (a voz do aparelho pode ler errado
+  caracteres com mais de uma leitura, como 少 shǎo/shào).
+- Consoantes: se os pares e trios do treino são os melhores contrastes para brasileiros.
 
 Esta lista fica só aqui no repositório. No rodapé do site, "Para professores e revisores" liga as marcas de revisão na página e aponta para esta seção.
 
@@ -63,4 +83,4 @@ Se um dia entrar um formulário ou uma ferramenta de análise, o texto de privac
 ## Pendências que dependem do autor
 
 - Completar o bloco "Sobre o projeto" do rodapé com o nome de quem fez, curso ou instituição, orientação e quem revisou o chinês.
-- Decidir se as consoantes (zh, ch, sh, j, q, x, r) entram no site ou se ele fica só com os tons.
+- Decidir se as vogais difíceis (ü, e, o -i abafado, finais -n e -ng) ganham uma página como a das consoantes.
