@@ -11,6 +11,9 @@ Não tem login e não coleta dados. O progresso fica só no navegador de quem us
 - `index.html`: o site inteiro (HTML, CSS e JavaScript num arquivo só, sem etapa de build).
 - `audio/manifest.json`: liga cada sílaba aos arquivos de gravação.
 - `audio/`: pasta para as gravações de falantes nativos.
+- `fonts/`: a fonte Figtree (licença OFL, em `fonts/OFL.txt`), servida pelo próprio site para não depender do Google Fonts. Os caracteres chineses usam as fontes do aparelho.
+- `og.png`: imagem de 1200 × 630 px que aparece quando o link é compartilhado.
+- `robots.txt` e `sitemap.xml`: para os buscadores.
 
 ## Áudio
 
@@ -49,4 +52,15 @@ No plano gratuito do GitHub, o Pages só funciona com repositório público.
 - Os 40 caracteres do treino, seus pinyin e sentidos.
 - Garantir que as sílabas do treino não coincidam com as do teste de percepção do TCC.
 
-No rodapé do site, "Para professores e revisores" mostra essa lista e liga as marcas de revisão na página.
+Esta lista fica só aqui no repositório. No rodapé do site, "Para professores e revisores" liga as marcas de revisão na página e aponta para esta seção.
+
+## Privacidade
+
+O site não usa cookies, análise de acesso nem serviços de terceiros: a fonte é servida pelo próprio site.
+O progresso do treino fica no `localStorage` do navegador. O GitHub Pages, que hospeda o site, pode registrar dados técnicos de acesso.
+Se um dia entrar um formulário ou uma ferramenta de análise, o texto de privacidade no rodapé precisa ser atualizado.
+
+## Pendências que dependem do autor
+
+- Completar o bloco "Sobre o projeto" do rodapé com o nome de quem fez, curso ou instituição, orientação e quem revisou o chinês.
+- Decidir se as consoantes (zh, ch, sh, j, q, x, r) entram no site ou se ele fica só com os tons.

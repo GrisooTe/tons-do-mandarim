@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grisoote.github.io/tons-do-mandarim/sitemap.xml
